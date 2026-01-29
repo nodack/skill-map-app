@@ -1,26 +1,343 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* 川野電気コーポレートカラー */
+  --kawano-navy: #3d5a80;
+  --kawano-navy-dark: #2c4560;
+  --kawano-navy-light: #5c7a99;
+  --kawano-teal: #4ecdc4;
+  --kawano-teal-dark: #3db8b0;
+  --kawano-teal-light: #7eddd6;
+
+  /* UI Colors */
+  --background: #f8fafc;
+  --foreground: #1e293b;
+  --card: #ffffff;
+  --card-foreground: #1e293b;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --border: #e2e8f0;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --error: #ef4444;
+
+  /* 大きめのフォントサイズ（おじさん対応） */
+  --font-size-xs: 0.875rem;   /* 14px */
+  --font-size-sm: 1rem;       /* 16px */
+  --font-size-base: 1.125rem; /* 18px */
+  --font-size-lg: 1.25rem;    /* 20px */
+  --font-size-xl: 1.5rem;     /* 24px */
+  --font-size-2xl: 1.875rem;  /* 30px */
+  --font-size-3xl: 2.25rem;   /* 36px */
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-kawano-navy: var(--kawano-navy);
+  --color-kawano-navy-dark: var(--kawano-navy-dark);
+  --color-kawano-navy-light: var(--kawano-navy-light);
+  --color-kawano-teal: var(--kawano-teal);
+  --color-kawano-teal-dark: var(--kawano-teal-dark);
+  --color-kawano-teal-light: var(--kawano-teal-light);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px; /* ベースサイズ */
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+}
+
+/* 見出しを大きく・太く */
+h1 {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+}
+
+h3 {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+}
+
+/* ヘッダー固定用のbody padding */
+body.has-fixed-header {
+  padding-top: 72px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--muted);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--kawano-navy-light);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--kawano-navy);
+}
+
+/* Button base styles - 大きめのボタン */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 1.5rem;
+  font-weight: 600;
+  font-size: var(--font-size-base);
+  border-radius: 0.75rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  min-height: 52px;
+}
+
+.btn:focus {
+  outline: 3px solid var(--kawano-teal);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background-color: var(--kawano-navy);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--kawano-navy-dark);
+}
+
+.btn-secondary {
+  background-color: var(--kawano-teal);
+  color: white;
+}
+
+.btn-secondary:hover {
+  background-color: var(--kawano-teal-dark);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 2px solid var(--kawano-navy);
+  color: var(--kawano-navy);
+}
+
+.btn-outline:hover {
+  background-color: var(--kawano-navy);
+  color: white;
+}
+
+/* Card styles */
+.card {
+  background-color: var(--card);
+  border-radius: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border);
+}
+
+/* Input styles - 大きめ */
+.input {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--border);
+  border-radius: 0.75rem;
+  font-size: var(--font-size-base);
+  transition: border-color 0.2s ease;
+  background-color: white;
+  min-height: 52px;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--kawano-teal);
+  box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.2);
+}
+
+/* Select styles */
+select.input {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.75rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 3rem;
+}
+
+/* Score indicator styles - 大きめのタッチターゲット */
+.score-indicator {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.score-dot {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 3px solid var(--border);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.score-dot.active {
+  background-color: var(--kawano-teal);
+  border-color: var(--kawano-teal);
+  color: white;
+}
+
+.score-dot:hover {
+  border-color: var(--kawano-teal);
+  transform: scale(1.1);
+}
+
+/* 大きめのタッチターゲット */
+.touch-target {
+  min-width: 48px;
+  min-height: 48px;
+}
+
+/* 重要なテキスト */
+.text-important {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+}
+
+.text-score {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+}
+
+/* メニューアイテム - 大きめ */
+.menu-item {
+  padding: 1.25rem;
+  border-radius: 1rem;
+  transition: all 0.2s ease;
+}
+
+.menu-item:hover {
+  background-color: var(--muted);
+}
+
+.menu-item:active {
+  transform: scale(0.98);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slideIn {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Responsive utilities */
+@media (max-width: 768px) {
+  .hide-mobile {
+    display: none !important;
+  }
+
+  /* モバイルでさらに大きめ */
+  html {
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 769px) {
+  .hide-desktop {
+    display: none !important;
+  }
+}
+
+/* ランクバッジ - 見やすく */
+.rank-badge {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.rank-badge-lg {
+  font-size: var(--font-size-xl);
+  padding: 0.75rem 1.25rem;
+}
+
+/* プログレスバー */
+.progress-bar {
+  height: 12px;
+  border-radius: 6px;
+  background-color: var(--muted);
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.3s ease;
 }
